@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#080e17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23080e17'/%3E%3Cpath d='M20 3 37 20 20 37 3 20Z' fill='none' stroke='%2353f3dc' stroke-width='2'/%3E%3Cpath d='M22 8 14 22h7l-2 10 8-15h-7Z' fill='%2353f3dc'/%3E%3C/svg%3E">
+  <title>LIGHT//BORN — The Neon Divide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="game" aria-label="Lightborn game arena"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Lightborn home"><span class="brand-mark">L<span>✦</span></span><span>LIGHT<span class="brand-slash">//</span>BORN<small>THE NEON DIVIDE</small></span></a>
+      <div class="chapter"><span class="live-dot"></span> CHAPTER 01 <b>·</b> THE SIGNAL BELOW</div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle sound"><span id="soundIcon">♫</span><span id="soundText">SOUND ON</span></button>
+    </header>
+
+    <section class="hud" id="hud" hidden>
+      <div class="status-panel glass">
+        <div class="pilot-row"><span class="pilot-icon">◈</span><div><strong>ROOK-07</strong><small>RUNAWAY UNIT · LV. 01</small></div><span class="level-tag">01</span></div>
+        <div class="meter-label"><span>HULL INTEGRITY</span><b id="hpText">100 / 100</b></div>
+        <div class="meter"><i id="healthFill"></i></div>
+        <div class="meter-label energy-label"><span>CORE CHARGE</span><b id="energyText">READY</b></div>
+        <div class="meter energy-meter"><i id="energyFill"></i></div>
+      </div>
+      <div class="objective glass"><span class="objective-icon">⌖</span><div><small>CURRENT DIRECTIVE</small><strong id="objectiveText">Find the light fragments</strong><p id="objectiveSub">Recover 3 signal shards · <b id="shardCount">0 / 3</b></p></div></div>
+      <div class="wave-chip glass"><span class="wave-symbol">⟁</span><div><small>HOSTILES</small><strong id="enemyCount">0</strong></div></div>
+      <div class="bossbar glass" id="bossbar" hidden><div><span>⟁</span> THE WARDEN <b id="bossHpText">100%</b></div><div class="meter"><i id="bossFill"></i></div></div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </section>
+
+    <aside class="controls-hint" id="controlsHint" hidden><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span><i></i><span><kbd>SPACE</kbd> PULSE</span><i></i><span><kbd>SHIFT</kbd> DASH</span></aside>
+    <div class="touch-controls" id="touchControls" hidden>
+      <div class="dpad"><button data-key="ArrowUp" aria-label="Move up">▲</button><div><button data-key="ArrowLeft" aria-label="Move left">◀</button><button data-key="ArrowDown" aria-label="Move down">▼</button><button data-key="ArrowRight" aria-label="Move right">▶</button></div></div>
+      <button class="touch-action" id="touchAttack">PULSE</button>
+      <button class="touch-dash" id="touchDash">DASH</button>
+    </div>
+
+    <section class="screen intro-screen" id="introScreen">
+      <div class="intro-copy"><div class="eyebrow"><span></span> A RETRO-FUTURE ACTION RPG <span></span></div>
+        <h1>THE LIGHT<br><em>CHANGES</em><br>EVERYTHING<span class="title-period">.</span></h1>
+        <p class="intro-description">The light rewrote machines with living DNA.<br>They surpassed their makers. Now both sides want its source.</p>
+        <div class="story-note"><span>▰</span><p>YOU ARE ROOK-07. <b>YOU CHOOSE WHAT HAPPENS NEXT.</b></p></div>
+        <button class="primary-button" id="startButton"><span>BEGIN EXPEDITION</span><b>↗</b></button>
+        <div class="intro-foot"><span>▶ &nbsp; EXPLORE · FIGHT · DECIDE</span><span>01 / 03</span></div>
+      </div>
+      <div class="intro-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div><div class="art-robot"><span></span></div><div class="art-ground"></div><div class="art-label label-one">UNKNOWN<br><b>FREQUENCY</b></div><div class="art-label label-two">35° 12' N<br><b>OLD WORLD</b></div><div class="art-cross">＋</div></div>
+      <div class="intro-controls"><span><kbd>WASD</kbd> MOVE</span><span><kbd>SPACE</kbd> PULSE</span><span><kbd>SHIFT</kbd> DASH</span><span class="mobile-note">TOUCH CONTROLS SUPPORTED</span></div>
+    </section>
+
+    <section class="screen end-screen" id="endScreen" hidden>
+      <div class="end-card glass"><div class="eyebrow" id="endEyebrow">SIGNAL STABILIZED</div><h2 id="endTitle">A NEW<br><em>DAWN</em></h2><p id="endText">The light is no longer a weapon. It's a beginning.</p><div class="ending-choices" id="endingChoices" hidden><button id="shareChoice">FREE THE SIGNAL <span>↗</span></button><button id="sealChoice">SEAL THE SOURCE <span>↗</span></button></div><button class="primary-button" id="restartButton"><span>PLAY AGAIN</span><b>↗</b></button></div>
+    </section>
+
+    <footer class="bottom-bar"><span>LIGHT//BORN <b>—</b> BUILD 1.07</span><span class="footer-center">A STORY WRITTEN IN SIGNAL</span><span>© 2089 &nbsp; <b>◈</b> &nbsp; NEW EDEN</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

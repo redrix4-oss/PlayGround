@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#07070b" />
+    <meta name="description" content="Emberwood Manor — a candlelit 3D horror game. Find matches, light your candle, break the six seals and escape the restless dead." />
+    <title>Emberwood Manor — A Candlelit Haunting</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2307090e'/%3E%3Cpath d='M12.3 3.5c.6 3.3 4.2 5 4.2 9.2a4.5 4.5 0 0 1-9 0c0-1.7.7-2.9 1.7-4 .2 1.5.8 2.4 1.7 2.9-.2-3.1.3-5.8 1.4-8.1Z' fill='%23ffb45a'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-Bnnc8edc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BXDl0dNQ.css">
+  </head>
+  <body>
+    <!-- icon sprite -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-flame" viewBox="0 0 24 24">
+        <path d="M12.3 1.6c.7 3.8 4.9 5.8 4.9 10.7a5.2 5.2 0 0 1-10.4 0c0-2 .8-3.4 2-4.7.2 1.8.9 2.8 2 3.4-.2-3.6.4-6.7 1.5-9.4Z" fill="currentColor"/>
+        <path d="M12.1 11.6c.5 1.5 1.8 2.1 1.8 3.8a1.9 1.9 0 0 1-3.8 0c0-1 .5-1.6 1.1-2.3.1.7.4 1.1.8 1.3-.1-1.1-.1-2 .1-2.8Z" fill="rgba(255,248,220,.82)"/>
+      </symbol>
+      <symbol id="i-match" viewBox="0 0 24 24">
+        <path d="M4.5 19.5 15 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <circle cx="16.4" cy="7.6" r="2.6" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M12 20.6 4.2 12.9a4.9 4.9 0 0 1 0-7 4.8 4.8 0 0 1 6.9 0l.9.9.9-.9a4.8 4.8 0 0 1 6.9 0 4.9 4.9 0 0 1 0 7Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path d="M4 9.4h3.3L12 5v14l-4.7-4.4H4Z" fill="currentColor"/>
+        <path d="M15.4 9a4.4 4.4 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24">
+        <path d="M4 9.4h3.3L12 5v14l-4.7-4.4H4Z" fill="currentColor"/>
+        <path d="m15.6 9.4 4.8 5.2M20.4 9.4l-4.8 5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <rect x="6.2" y="4.8" width="3.8" height="14.4" rx="1" fill="currentColor"/>
+        <rect x="14" y="4.8" width="3.8" height="14.4" rx="1" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
+
+    <div id="app" data-state="title">
+      <canvas id="scene" aria-label="Emberwood Manor, first-person view"></canvas>
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="danger" aria-hidden="true"></div>
+      <div id="grain" aria-hidden="true"></div>
+      <div id="flash" aria-hidden="true"></div>
+
+      <!-- ============================ HUD ============================ -->
+      <div id="hud" class="hidden">
+        <header id="hud-top">
+          <section class="hud-card place-card">
+            <div class="eyebrow">Emberwood Manor</div>
+            <div id="room-name" class="room-name">The Foyer</div>
+            <div class="seal-row">
+              <div id="seal-pips" class="seal-pips" aria-hidden="true"></div>
+              <span id="seal-count" class="seal-count">0 of 6 seals</span>
+            </div>
+            <p id="objective" class="objective">Search the haunted rooms for matchbooks.</p>
+          </section>
+
+          <section class="hud-card vitals-card">
+            <div class="vital-top">
+              <div class="vital-title">
+                <svg class="icon"><use href="#i-heart" /></svg>
+                <span>Vitality</span>
+              </div>
+              <div class="hud-actions">
+                <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute sound" title="Mute sound (M)">
+                  <svg class="icon icon-sound-on"><use href="#i-sound" /></svg>
+                  <svg class="icon icon-sound-off"><use href="#i-muted" /></svg>
+                </button>
+                <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (Esc)">
+                  <svg class="icon"><use href="#i-pause" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="bar health-bar" role="progressbar" aria-label="Vitality" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <i id="health-fill"></i>
+            </div>
+            <div class="vital-foot">
+              <span id="health-text">Steady</span>
+              <span class="desktop-only">Esc to pause</span>
+            </div>
+          </section>
+        </header>
+
+        <div id="crosshair" aria-hidden="true"></div>
+        <div id="toast" role="status" aria-live="polite"></div>
+
+        <div id="prompt" class="hidden" aria-live="polite">
+          <kbd id="prompt-key">E</kbd>
+          <span id="prompt-text"></span>
+        </div>
+
+        <section class="hud-card candle-card" aria-label="Candle status">
+          <div class="candle-icon" id="candle-icon">
+            <svg class="icon"><use href="#i-flame" /></svg>
+          </div>
+          <div class="candle-body">
+            <div class="candle-head">
+              <span class="candle-label">Candle</span>
+              <span id="candle-state" class="candle-state">Unlit</span>
+            </div>
+            <div class="bar wax-bar" role="progressbar" aria-label="Candle wax" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <i id="wax-fill"></i>
+            </div>
+            <div class="candle-foot">
+              <span id="wax-text">Wax 100%</span>
+              <span class="match-tally">
+                <svg class="icon"><use href="#i-match" /></svg>
+                <b id="match-count">0</b>
+                <span id="match-label">matches</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Touch controls (coarse pointers only) -->
+        <div id="touch-controls">
+          <div id="joystick" aria-label="Movement joystick">
+            <div id="joystick-ring"></div>
+            <div id="joystick-knob"></div>
+          </div>
+          <div id="touch-actions">
+            <button id="btn-touch-match" class="touch-btn touch-btn-small" type="button" aria-label="Strike a match">
+              <svg class="icon"><use href="#i-match" /></svg>
+              <span>Strike</span>
+            </button>
+            <button id="btn-touch-use" class="touch-btn touch-btn-small" type="button" aria-label="Interact">
+              <span class="touch-glyph">E</span>
+              <span>Use</span>
+            </button>
+            <button id="btn-touch-raise" class="touch-btn touch-btn-big" type="button" aria-label="Hold to raise candle">
+              <svg class="icon"><use href="#i-flame" /></svg>
+              <span>Raise</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================ TITLE ============================ -->
+      <section id="screen-title" class="screen active" aria-labelledby="game-title">
+        <div class="screen-inner title-inner">
+          <div class="title-eyebrow"><span class="rule"></span>A Candlelit Haunting<span class="rule"></span></div>
+          <h1 id="game-title" class="game-title"><span>Emberwood</span><em>Manor</em></h1>
+          <p class="title-lore">
+            You came to Emberwood to prove the old stories wrong. Now the doors have sealed behind you, bound by six wax
+            sigils — one for every restless soul that still walks these halls.
+          </p>
+
+          <div class="title-columns">
+            <div class="brief">
+              <h2 class="section-label">The Night's Work</h2>
+              <ol class="brief-list">
+                <li>
+                  <span class="numeral">I</span>
+                  <div><strong>Find the matchbooks.</strong> One lies in each of the six haunted rooms. Claim all six to break the seals on the front doors.</div>
+                </li>
+                <li>
+                  <span class="numeral">II</span>
+                  <div><strong>Keep your candle alive.</strong> Strike a match to light it. The wax burns down while the flame does.</div>
+                </li>
+                <li>
+                  <span class="numeral">III</span>
+                  <div><strong>Raise the flame.</strong> Hold your candle high to burn back any spirit that draws near.</div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="controls">
+              <h2 class="section-label">Controls</h2>
+              <ul class="control-list desktop-only">
+                <li><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Move</span></li>
+                <li><span class="keys"><kbd>Mouse</kbd></span><span>Look around</span></li>
+                <li><span class="keys"><kbd>Shift</kbd></span><span>Sprint</span></li>
+                <li><span class="keys"><kbd>E</kbd><span class="or">or</span><kbd>Click</kbd></span><span>Take / use</span></li>
+                <li><span class="keys"><kbd>R</kbd></span><span>Strike a match</span></li>
+                <li><span class="keys"><kbd>RMB</kbd><span class="or">or</span><kbd>F</kbd><span class="hold">hold</span></span><span>Raise candle</span></li>
+                <li><span class="keys"><kbd>M</kbd><span class="or">·</span><kbd>Esc</kbd></span><span>Mute · Pause</span></li>
+              </ul>
+              <ul class="control-list touch-only">
+                <li><span class="keys"><kbd>Left stick</kbd></span><span>Move</span></li>
+                <li><span class="keys"><kbd>Drag</kbd></span><span>Look around</span></li>
+                <li><span class="keys"><kbd>Use</kbd></span><span>Take matchbooks, open doors</span></li>
+                <li><span class="keys"><kbd>Strike</kbd></span><span>Light your candle with a match</span></li>
+                <li><span class="keys"><kbd>Raise</kbd><span class="hold">hold</span></span><span>Burn back nearby spirits</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="title-actions">
+            <button id="btn-start" class="btn btn-primary" type="button">
+              <span>Enter the Manor</span>
+              <svg class="icon"><use href="#i-arrow" /></svg>
+            </button>
+            <span class="title-note">Best with headphones · A short haunting of 5–10 minutes</span>
+          </div>
+        </div>
+        <div class="title-footer">Six rooms · Six spirits · One candle</div>
+      </section>
+
+      <!-- ============================ PAUSE ============================ -->
+      <section id="screen-pause" class="screen dim" aria-labelledby="pause-title">
+        <div class="screen-inner modal-inner">
+          <div class="eyebrow">The night holds its breath</div>
+          <h2 id="pause-title" class="screen-title">The dark waits.</h2>
+          <p class="screen-copy">Take a breath. Emberwood is patient.</p>
+          <div class="pause-controls desktop-only">
+            <span><kbd>WASD</kbd> Move</span>
+            <span><kbd>E</kbd> Interact</span>
+            <span><kbd>R</kbd> Strike match</span>
+            <span><kbd>RMB</kbd> / <kbd>F</kbd> Raise candle</span>
+            <span><kbd>Shift</kbd> Sprint</span>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button"><span>Resume</span></button>
+            <button id="btn-restart-pause" class="btn btn-ghost" type="button">Restart the night</button>
+            <button id="btn-mute-pause" class="btn btn-ghost" type="button">Sound: On</button>
+            <button id="btn-title-pause" class="btn btn-text" type="button">Return to title</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ WIN ============================ -->
+      <section id="screen-win" class="screen dim win" aria-labelledby="win-title">
+        <div class="screen-inner modal-inner">
+          <div class="eyebrow gold">Dawn breaks</div>
+          <h2 id="win-title" class="screen-title">You walked out of Emberwood.</h2>
+          <p class="screen-copy">
+            Behind you the last flame gutters out, and the manor settles into silence. Whatever haunts its rooms will
+            have to wait for the next curious soul.
+          </p>
+          <dl class="stats">
+            <div><dt>Time in the dark</dt><dd id="stat-time-win">00:00</dd></div>
+            <div><dt>Spirits banished</dt><dd id="stat-spirits-win">0 / 6</dd></div>
+            <div><dt>Seals broken</dt><dd id="stat-seals-win">6 / 6</dd></div>
+          </dl>
+          <div class="modal-actions">
+            <button id="btn-again-win" class="btn btn-primary" type="button"><span>Spend another night</span></button>
+            <button id="btn-title-win" class="btn btn-text" type="button">Return to title</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ LOSE ============================ -->
+      <section id="screen-lose" class="screen dim lose" aria-labelledby="lose-title">
+        <div class="screen-inner modal-inner">
+          <div class="eyebrow blood">The night closes in</div>
+          <h2 id="lose-title" class="screen-title">Emberwood keeps you.</h2>
+          <p class="screen-copy">
+            The cold takes your last breath. Somewhere in the dark, a piano begins to play for its new guest.
+          </p>
+          <dl class="stats">
+            <div><dt>Time in the dark</dt><dd id="stat-time-lose">00:00</dd></div>
+            <div><dt>Seals broken</dt><dd id="stat-seals-lose">0 / 6</dd></div>
+            <div><dt>Spirits banished</dt><dd id="stat-spirits-lose">0 / 6</dd></div>
+          </dl>
+          <div class="modal-actions">
+            <button id="btn-again-lose" class="btn btn-primary" type="button"><span>Try again</span></button>
+            <button id="btn-title-lose" class="btn btn-text" type="button">Return to title</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="fatal" class="hidden" role="alert">
+        <div>
+          <h2>Emberwood will not open.</h2>
+          <p id="fatal-text">This browser could not start WebGL. Try a current version of Chrome, Firefox, Edge or Safari with hardware acceleration enabled.</p>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
